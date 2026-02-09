@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# pre-push hook — blocks all pushes to protect against accidental data leaks.
+#
+# This hook is intended for users who keep this repository as a read-only
+# reference to track upstream updates. It prevents accidentally pushing
+# private data to a public fork.
+#
+# Install: cp git-hooks/pre-push .git/hooks/pre-push
+# Or run:  scripts/setup-readonly.sh
+#
+# To temporarily bypass (e.g. for a deliberate push):
+#   git push --no-verify
+
+echo ""
+echo "🚫 PUSH BLOQUEADO / PUSH BLOCKED"
+echo ""
+echo "   Este repositorio está configurado como solo lectura (read-only)"
+echo "   para evitar subir datos privados accidentalmente."
+echo ""
+echo "   This repository is configured as read-only to prevent"
+echo "   accidentally pushing private data."
+echo ""
+echo "   Si realmente necesitas hacer push, usa / If you really need to push:"
+echo "   git push --no-verify"
+echo ""
+
+exit 1
