@@ -75,6 +75,50 @@ Si en algún momento este repositorio deja de ser un fork (por ejemplo, tras la 
 
 ---
 
+## Proteger contra push/commit accidentales (modo solo lectura)
+
+Si quieres mantener este repositorio abierto solo para **ver las actualizaciones** del proyecto original, sin riesgo de subir datos privados accidentalmente, puedes configurarlo como **solo lectura**.
+
+### Configuración rápida
+
+Ejecuta el script incluido en el repositorio:
+
+```bash
+chmod +x scripts/setup-readonly.sh
+./scripts/setup-readonly.sh
+```
+
+Esto aplica dos protecciones:
+
+1. **Deshabilita la URL de push** para `origin` — cualquier `git push` fallará inmediatamente.
+2. **Instala un hook `pre-push`** como red de seguridad adicional — muestra un mensaje claro si intentas hacer push.
+
+### Qué puedes seguir haciendo
+
+| Comando | ¿Funciona? | Descripción |
+|---------|------------|-------------|
+| `git fetch` | ✅ Sí | Descargar actualizaciones |
+| `git pull` | ✅ Sí | Descargar y aplicar actualizaciones |
+| `git log` | ✅ Sí | Ver historial |
+| `git diff` | ✅ Sí | Comparar cambios |
+| `git push` | ❌ No | Bloqueado para proteger datos privados |
+
+### Deshacer la protección
+
+Si en algún momento necesitas volver a habilitar push:
+
+```bash
+./scripts/setup-readonly.sh --undo
+```
+
+O para hacer un push puntual sin desactivar la protección:
+
+```bash
+git push --no-verify
+```
+
+---
+
 ## Recibir actualizaciones del proyecto original (upstream)
 
 **Sí, puedes tener un repositorio privado y seguir recibiendo actualizaciones del proyecto original.** Solo necesitas configurar el repositorio original como un "remote" adicional llamado `upstream`.
